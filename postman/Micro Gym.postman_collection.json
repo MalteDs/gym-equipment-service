@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "f2390157-f300-46c3-857a-a9a8323bab94",
+    "_postman_id": "314340a9-b06c-4469-a582-890262999e41",
     "name": "Micro Gym",
-    "description": "Colección completa de pruebas para el sistema de microservicios del gimnasio.\n\n**Servicios:**\n- gym-equipment-service (8081)\n- microservicio-gimnasio-miembros (8080)\n- clases-service (8082)",
+    "description": "Colección completa de pruebas para el sistema de microservicios del gimnasio.\n\n**Servicios:**\n- gym-equipment-service (8081)\n- microservicio-gimnasio-miembros (8080)\n- clases-service (8082)\n- gym-entrenador-service (8085)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "38822923"
   },
@@ -610,6 +610,178 @@
               "response": []
             }
           ]
+        },
+        {
+          "name": "Integración Miembro-Entrenadores",
+          "item": [
+            {
+              "name": "GET - Entrenadores disponibles",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/miembros/entrenadores-disponibles",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "miembros",
+                    "entrenadores-disponibles"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET - Buscar entrenadores por especialidad",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/miembros/entrenadores/por-especialidad?especialidad=Yoga",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "miembros",
+                    "entrenadores",
+                    "por-especialidad"
+                  ],
+                  "query": [
+                    {
+                      "key": "especialidad",
+                      "value": "Yoga"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST - Asignar entrenador personal",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"entrenadorId\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/miembros/1/entrenador-personal",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "miembros",
+                    "1",
+                    "entrenador-personal"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET - Miembro con entrenador",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/miembros/1/con-entrenador",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "miembros",
+                    "1",
+                    "con-entrenador"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET - Todos miembros con entrenadores",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/miembros/con-entrenadores",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "miembros",
+                    "con-entrenadores"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET - Miembros por entrenador",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/miembros/por-entrenador/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "miembros",
+                    "por-entrenador",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DELETE - Remover entrenador personal",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/miembros/1/entrenador-personal",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "miembros",
+                    "1",
+                    "entrenador-personal"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
         }
       ]
     },
@@ -919,6 +1091,281 @@
               "response": []
             }
           ]
+        },
+        {
+          "name": "Integración Clase-Entrenadores",
+          "item": [
+            {
+              "name": "GET - Entrenadores disponibles",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8082/gym/clases/entrenadores-disponibles",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "gym",
+                    "clases",
+                    "entrenadores-disponibles"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET - Buscar clases por especialidad",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8082/gym/clases/por-especialidad?especialidad=Yoga",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "gym",
+                    "clases",
+                    "por-especialidad"
+                  ],
+                  "query": [
+                    {
+                      "key": "especialidad",
+                      "value": "Yoga"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST - Asignar entrenador a clase",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"entrenadorId\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8082/gym/clases/1/entrenador",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "gym",
+                    "clases",
+                    "1",
+                    "entrenador"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET - Clase con entrenador",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8082/gym/clases/1/con-entrenador",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "gym",
+                    "clases",
+                    "1",
+                    "con-entrenador"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET - Todas las clases con entrenadores",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8082/gym/clases/con-entrenadores",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "gym",
+                    "clases",
+                    "con-entrenadores"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DELETE - Remover entrenador de clase",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8082/gym/clases/1/entrenador",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "gym",
+                    "clases",
+                    "1",
+                    "entrenador"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Entrenadores Service (8085)",
+      "item": [
+        {
+          "name": "GET - Todos los entrenadores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8085/api/entrenadores",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8085",
+              "path": [
+                "api",
+                "entrenadores"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Entrenador por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8085/api/entrenadores/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8085",
+              "path": [
+                "api",
+                "entrenadores",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Crear entrenador",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Carlos Martínez\",\n    \"especialidad\": \"CrossFit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8085/api/entrenadores",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8085",
+              "path": [
+                "api",
+                "entrenadores"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - Actualizar entrenador",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Carlos Martínez López\",\n    \"especialidad\": \"CrossFit y Funcional\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8085/api/entrenadores/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8085",
+              "path": [
+                "api",
+                "entrenadores",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE - Eliminar entrenador",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8085/api/entrenadores/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8085",
+              "path": [
+                "api",
+                "entrenadores",
+                "5"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
