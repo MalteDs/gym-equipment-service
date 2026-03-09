@@ -49,9 +49,9 @@ public class OpenApiConfig {
                     Para obtener un token, autentícate en Keycloak con las credenciales proporcionadas.
                     
                     ## Roles
-                    - **ROLE_ADMIN**: Acceso completo (CRUD)
-                    - **ROLE_TRAINER**: Puede ver y usar equipos
-                    - **ROLE_MEMBER**: Solo puede ver equipos disponibles
+                    - **ADMIN**: Acceso completo (CRUD)
+                    - **TRAINER**: Puede ver y usar equipos
+                    - **MEMBER**: Solo puede ver equipos disponibles
                     """)
                 .contact(new Contact()
                     .name("Equipo Gimnasio")

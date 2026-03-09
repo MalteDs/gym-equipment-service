@@ -30,7 +30,6 @@ public class JwtAuthConverter implements Converter<Jwt, AbstractAuthenticationTo
         new JwtGrantedAuthoritiesConverter();
 
     private static final String RESOURCE_ID = "gym-equipment-service";
-    private static final String ROLE_PREFIX = "ROLE_";
 
     @Override
     public AbstractAuthenticationToken convert(Jwt jwt) {
@@ -66,7 +65,7 @@ public class JwtAuthConverter implements Converter<Jwt, AbstractAuthenticationTo
                 @SuppressWarnings("unchecked")
                 Collection<String> realmRoles = (Collection<String>) rolesObj;
                 roles.addAll(realmRoles.stream()
-                    .map(role -> new SimpleGrantedAuthority(ROLE_PREFIX + role.toUpperCase()))
+                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
                     .collect(Collectors.toSet()));
             }
         }
@@ -83,7 +82,7 @@ public class JwtAuthConverter implements Converter<Jwt, AbstractAuthenticationTo
                     @SuppressWarnings("unchecked")
                     Collection<String> clientRoles = (Collection<String>) rolesObj;
                     roles.addAll(clientRoles.stream()
-                        .map(role -> new SimpleGrantedAuthority(ROLE_PREFIX + role.toUpperCase()))
+                        .map(role -> new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
                         .collect(Collectors.toSet()));
                 }
             }

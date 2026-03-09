@@ -98,7 +98,7 @@ public class EquipmentController {
                      content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     })
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'TRAINER')")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<EquipmentResponse> createEquipment(
             @Valid @RequestBody EquipmentRequest request) {
         EquipmentResponse created = equipmentService.createEquipment(request);
